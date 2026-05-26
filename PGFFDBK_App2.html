@@ -24,9 +24,9 @@ html,body,h1,h2,h3,h4,h5 {font-family: "Raleway", sans-serif}
     </div>
     <div class="w3-col s8 w3-bar">
       <span>Welcome, <strong>Mike</strong></span><br>
-      <a href="#" class="w3-bar-item w3-button"><i class="fa fa-envelope"></i></a>
-      <a href="#" class="w3-bar-item w3-button"><i class="fa fa-user"></i></a>
-      <a href="#" class="w3-bar-item w3-button"><i class="fa fa-cog"></i></a>
+      <a href="#" class="w3-bar-item w3-button" onclick="if(typeof pendo!=='undefined')pendo.track('Quick Action Clicked',{action:'messages',page:document.title})"><i class="fa fa-envelope"></i></a>
+      <a href="#" class="w3-bar-item w3-button" onclick="if(typeof pendo!=='undefined')pendo.track('Quick Action Clicked',{action:'profile',page:document.title})"><i class="fa fa-user"></i></a>
+      <a href="#" class="w3-bar-item w3-button" onclick="if(typeof pendo!=='undefined')pendo.track('Quick Action Clicked',{action:'settings',page:document.title})"><i class="fa fa-cog"></i></a>
     </div>
   </div>
   <hr>
@@ -35,15 +35,15 @@ html,body,h1,h2,h3,h4,h5 {font-family: "Raleway", sans-serif}
   </div>
   <div class="w3-bar-block">
     <a href="#" class="w3-bar-item w3-button w3-padding-16 w3-hide-large w3-dark-grey w3-hover-black" onclick="w3_close()" title="close menu"><i class="fa fa-remove fa-fw"></i>  Close Menu</a>
-    <a href="#" class="w3-bar-item w3-button w3-padding w3-blue"><i class="fa fa-users fa-fw"></i>  Overview</a>
-    <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-eye fa-fw"></i>  Views</a>
-    <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-users fa-fw"></i>  Traffic</a>
-    <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-bullseye fa-fw"></i>  Geo</a>
-    <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-diamond fa-fw"></i>  Orders</a>
-    <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-bell fa-fw"></i>  News</a>
-    <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-bank fa-fw"></i>  General</a>
-    <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-history fa-fw"></i>  History</a>
-    <a href="#" class="w3-bar-item w3-button w3-padding"><i class="fa fa-cog fa-fw"></i>  Settings</a><br><br>
+    <a href="#" class="w3-bar-item w3-button w3-padding w3-blue" onclick="if(typeof pendo!=='undefined')pendo.track('Navigation Item Clicked',{item:'Overview',page:document.title})"><i class="fa fa-users fa-fw"></i>  Overview</a>
+    <a href="#" class="w3-bar-item w3-button w3-padding" onclick="if(typeof pendo!=='undefined')pendo.track('Navigation Item Clicked',{item:'Views',page:document.title})"><i class="fa fa-eye fa-fw"></i>  Views</a>
+    <a href="#" class="w3-bar-item w3-button w3-padding" onclick="if(typeof pendo!=='undefined')pendo.track('Navigation Item Clicked',{item:'Traffic',page:document.title})"><i class="fa fa-users fa-fw"></i>  Traffic</a>
+    <a href="#" class="w3-bar-item w3-button w3-padding" onclick="if(typeof pendo!=='undefined')pendo.track('Navigation Item Clicked',{item:'Geo',page:document.title})"><i class="fa fa-bullseye fa-fw"></i>  Geo</a>
+    <a href="#" class="w3-bar-item w3-button w3-padding" onclick="if(typeof pendo!=='undefined')pendo.track('Navigation Item Clicked',{item:'Orders',page:document.title})"><i class="fa fa-diamond fa-fw"></i>  Orders</a>
+    <a href="#" class="w3-bar-item w3-button w3-padding" onclick="if(typeof pendo!=='undefined')pendo.track('Navigation Item Clicked',{item:'News',page:document.title})"><i class="fa fa-bell fa-fw"></i>  News</a>
+    <a href="#" class="w3-bar-item w3-button w3-padding" onclick="if(typeof pendo!=='undefined')pendo.track('Navigation Item Clicked',{item:'General',page:document.title})"><i class="fa fa-bank fa-fw"></i>  General</a>
+    <a href="#" class="w3-bar-item w3-button w3-padding" onclick="if(typeof pendo!=='undefined')pendo.track('Navigation Item Clicked',{item:'History',page:document.title})"><i class="fa fa-history fa-fw"></i>  History</a>
+    <a href="#" class="w3-bar-item w3-button w3-padding" onclick="if(typeof pendo!=='undefined')pendo.track('Navigation Item Clicked',{item:'Settings',page:document.title})"><i class="fa fa-cog fa-fw"></i>  Settings</a><br><br>
   </div>
 </nav>
 
@@ -197,7 +197,7 @@ html,body,h1,h2,h3,h4,h5 {font-family: "Raleway", sans-serif}
         <td>1.5%</td>
       </tr>
     </table><br>
-    <button class="w3-button w3-dark-grey">More Countries  <i class="fa fa-arrow-right"></i></button>
+    <button class="w3-button w3-dark-grey" onclick="if(typeof pendo!=='undefined')pendo.track('More Countries Clicked',{page:document.title})">More Countries  <i class="fa fa-arrow-right"></i></button>
   </div>
   <hr>
   <div class="w3-container">
@@ -289,6 +289,7 @@ html,body,h1,h2,h3,h4,h5 {font-family: "Raleway", sans-serif}
                     "is_paying": true
                 },
             });
+        pendo.track('Dashboard Loaded', {page: document.title, url: window.location.href});
     })('82da4e25-5372-4e18-672e-6ac9ed059465'); 
 </script>
 <script>
@@ -303,9 +304,11 @@ function w3_open() {
   if (mySidebar.style.display === 'block') {
     mySidebar.style.display = 'none';
     overlayBg.style.display = "none";
+    if (typeof pendo !== 'undefined') pendo.track('Sidebar Closed', {method: 'toggle', page: document.title});
   } else {
     mySidebar.style.display = 'block';
     overlayBg.style.display = "block";
+    if (typeof pendo !== 'undefined') pendo.track('Sidebar Opened', {page: document.title});
   }
 }
 
@@ -313,6 +316,7 @@ function w3_open() {
 function w3_close() {
   mySidebar.style.display = "none";
   overlayBg.style.display = "none";
+  if (typeof pendo !== 'undefined') pendo.track('Sidebar Closed', {method: 'close_button', page: document.title});
 }
 </script>
 
